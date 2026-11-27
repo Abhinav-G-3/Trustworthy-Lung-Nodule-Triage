@@ -4,7 +4,7 @@ An end-to-end **Human-in-the-Loop Computer-Aided Diagnosis (CADx)** system for l
 
 ## Live Application Access
 
-**Live Web App:** <https://trustworthy-lung-nodule-triage-bayyksnn9kes2pm54tkabu.streamlit.app/>
+**Live Web App:** https://trustworthy-lung-nodule-triage.streamlit.app
 
 ### How to Use the Diagnostic Interface
 
@@ -21,9 +21,9 @@ An end-to-end **Human-in-the-Loop Computer-Aided Diagnosis (CADx)** system for l
 
 Standard deep neural networks suffer from **softmax overconfidence**—often assigning $>95\%$ certainty to ambiguous, ground-glass, or out-of-distribution lung nodules. This project addresses clinical safety through **Six Trustworthy AI Pillars**:
 
-1. **Epistemic Uncertainty Quantification (MC Dropout):** Runs **30 stochastic forward passes** at inference with active Dropout layers (while keeping `BatchNorm2d` frozen) to measure model disagreement via **Predictive Shannon Entropy (**$H$**)**.
+1. **Epistemic Uncertainty Quantification (MC Dropout):** Runs **30 stochastic forward passes** at inference with active Dropout layers (while keeping `BatchNorm2d` frozen) to measure model disagreement via **Predictive Shannon Entropy ($H$)**.
 2. **Probability Calibration:** Verified with a low **6.15% Expected Calibration Error (ECE)** so displayed confidence scores reflect true empirical likelihood.
-3. **Human-in-the-Loop Triage Gate (**$H = 0.30$**):** Automatically signs off on clear lesions ($H < 0.30$) while escalating borderline lesions ($H \ge 0.30$) for secondary radiologist review.
+3. **Human-in-the-Loop Triage Gate ($H = 0.30$):** Automatically signs off on clear lesions ($H < 0.30$) while escalating borderline lesions ($H \ge 0.30$) for secondary radiologist review.
 4. **Visual Explainability (Layer-4 Grad-CAM):** Generates noise-filtered saliency heatmaps confirming that predictions are driven by nodule morphology rather than background parenchymal artifacts.
 5. **Ambiguity Stress-Testing:** Evaluated on held-out radiologically *Indeterminate* nodules (LIDC consensus rating = 3), demonstrating **1.43x higher predictive uncertainty** on edge cases.
 6. **Consensus & Physics Alignment:** Preserves quantitative Hounsfield Unit (`[-1000, 400]` HU) lung-window scaling alongside multi-radiologist ground-truth segmentation masks.
@@ -43,7 +43,7 @@ Standard deep neural networks suffer from **softmax overconfidence**—often ass
 ## Repository Structure
 
 ```text
-trustworthy-lung-nodule-triage/
+Trustworthy-Lung-Nodule-Triage/
 ├── data/
 │   └── processed_large/
 │       └── large_manifest.csv             # Metadata manifest indexing 2,317 extracted nodules & cohort splits
@@ -73,8 +73,8 @@ trustworthy-lung-nodule-triage/
 ### 1. Clone the Repository and Activate Environment
 
 ```powershell
-git clone https://github.com/Srivathsal7/trustworthy-lung-nodule-triage.git
-cd trustworthy-lung-nodule-triage
+git clone https://github.com/Abhinav-G-3/Trustworthy-Lung-Nodule-Triage.git
+cd Trustworthy-Lung-Nodule-Triage
 python -m venv venv
 .\venv\Scripts\activate
 ```
@@ -151,7 +151,11 @@ with torch.no_grad():
 model.eval()
 ```
 
-## Authors
+## Project Contributors
 
-* **Akkala Srivathsal** (`2024BCS-005`)
-* **Gone Abhinav** (`2024BCS-024`)
+* **Gone Abhinav** (`2024BCS-024`) – [GitHub](https://github.com/Abhinav-G-3)
+* **Akkala Srivathsal** (`2024BCS-005`) – [GitHub](https://github.com/Srivathsal7)
+
+**Repository Maintainer:** [Abhinav-G-3](https://github.com/Abhinav-G-3)
+
+**Repository:** https://github.com/Abhinav-G-3/Trustworthy-Lung-Nodule-Triage
